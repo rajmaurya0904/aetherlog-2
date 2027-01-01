@@ -35,8 +35,17 @@ def test_filter_by_service_no_match():
     assert result == []
 
 
-def test_filter_by_service_empty_list():
-    result = filter_by_service([], "auth")
+def test_filter_by_service_empty_list_with_api():
+    result = filter_by_service([], "api")
+    assert result == []
+
+
+def test_filter_by_service_no_match_with_api():
+    logs = [
+        "db query SELECT *",
+        "web request GET /",
+    ]
+    result = filter_by_service(logs, "api")
     assert result == []
 
 
