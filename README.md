@@ -1,5 +1,7 @@
 # Aetherlog
 
+[![CI](https://img.shields.io/github/actions/status/aetherlog-2/main)](https://github.com/aetherlog-2/aetherlog-2/actions/workflows/ci.yml)
+
 **An MCP server that enables LLM agents to query, search, and summarize local Docker container logs in real time with filtering by severity and service.**
 
 Docker containers emit high-volume logs to stdout/stderr, but finding relevant entries across multiple containers is painful. You're left grepping through timestamps, hunting for error patterns, and manually correlating events — a slow, error-prone process especially when debugging production incidents.
