@@ -13,6 +13,9 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
 ]
+test = [
+    "pytest>=8.0",
+]
 
 [project.scripts]
 aetherlog_2 = "aetherlog_2.server:main"
