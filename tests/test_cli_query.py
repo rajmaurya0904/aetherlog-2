@@ -56,3 +56,18 @@ def test_query_invalid_severity_returns_error(capsys) -> None:
     assert main(["query", "--severity", "bogus"]) == 1
     out = capsys.readouterr().out
     assert "Error:" in out
+
+
+@patch("aetherlog.cli._SAMPLE_LOGS", [
+    "2024-01-01 error: test_container failed to start",
+    "2024-01-01 info: test_container started successfully",
+    "2024-01-01 error: otherapp crash",
+])
+def test_query_container_test_container_severity_error(capsys) -> None:
+    assert main(["query", "--container", "test_container", "--severity", "error"]) == 0
+    out = capsys.readouterr().out
+    lines = out.splitlines()
+    assert all("error" in line for line in lines)
+    assert all("test_container" in line for line in lines)
+    assert len(lines) == 1
+    assert "test_container failed to start" in lines[0]
