@@ -79,6 +79,15 @@ pytest -q
 ruff check .
 ```
 
+## Contributing
+
+```bash
+pip install -e ".[test]"
+pre-commit install
+```
+
+Run the test suite with `pytest -q`.
+
 ## License
 
 MIT -- see [LICENSE](LICENSE).
