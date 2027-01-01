@@ -40,6 +40,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="Severity level to filter (error, warning, info, debug).",
     )
 
+    search_parser = subparsers.add_parser(
+        "search",
+        help="Print log lines containing a keyword.",
+    )
+    search_parser.add_argument(
+        "--container",
+        required=False,
+        help="Name of the container to filter logs for.",
+    )
+    search_parser.add_argument(
+        "--keyword",
+        required=True,
+        help="Keyword to search for in log lines.",
+    )
+
     return parser
 
 
@@ -55,6 +70,18 @@ def main(argv: list[str] | None = None) -> int:
                 logs = filter_by_severity(logs, args.severity)
             if args.container:
                 logs = [line for line in logs if args.container in line]
+            for line in logs:
+                print(line)
+        except ValueError as exc:
+            print(f"Error: {exc}")
+            return 1
+    elif args.command == "search":
+        try:
+            logs = _SAMPLE_LOGS
+            if args.container:
+                logs = [line for line in logs if args.container in line]
+            if args.keyword:
+                logs = [line for line in logs if args.keyword in line]
             for line in logs:
                 print(line)
         except ValueError as exc:
