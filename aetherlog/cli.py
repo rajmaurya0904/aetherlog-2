@@ -66,6 +66,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="Keyword to search for in log lines.",
     )
 
+    tail_parser = subparsers.add_parser(
+        "tail",
+        help="Print the last N log lines (default 10).",
+    )
+    tail_parser.add_argument(
+        "--lines",
+        type=int,
+        default=10,
+        help="Number of recent lines to show.",
+    )
+    tail_parser.add_argument(
+        "--container",
+        required=False,
+        help="Name of the container to filter logs for.",
+    )
+    tail_parser.add_argument(
+        "--service",
+        required=False,
+        help="Name of the service to filter logs for.",
+    )
+    tail_parser.add_argument(
+        "--severity",
+        required=False,
+        help="Severity level to filter (error, warning, info, debug).",
+    )
+
     return parser
 
 
