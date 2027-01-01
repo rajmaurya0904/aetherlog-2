@@ -58,7 +58,10 @@ $ aetherlog tail --lines 5
 
 ## How it works
 
-<!-- 3-6 bullets: what it checks, computes or produces. -->
+- **Docker log fetch**: Logs are streamed from local Docker container stdout/stderr via the MCP server interface.
+- **Filter**: `filter_by_severity` and `filter_by_service` narrow entries by severity level (error/warning/info/debug) and service name.
+- **Summarize**: `summarize` joins the filtered lines into a single string, truncating with `... [truncated]` if the output exceeds the line limit.
+- **MCP response**: The processed, concise log text is returned to the LLM agent via the Model Context Protocol server.
 
 ## Limitations
 
