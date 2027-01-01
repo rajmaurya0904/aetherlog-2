@@ -2,7 +2,7 @@
 
 **An MCP server that enables LLM agents to query, search, and summarize local Docker container logs in real time with filtering by severity and service.**
 
-<!-- THE PROBLEM: 2-3 concrete lines on the annoying thing this removes. -->
+Docker containers emit high-volume logs to stdout/stderr, but finding relevant entries across multiple containers is painful. You're left grepping through timestamps, hunting for error patterns, and manually correlating events — a slow, error-prone process especially when debugging production incidents.
 
 ## Example
 
