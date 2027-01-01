@@ -3,6 +3,7 @@
 import argparse
 
 from aetherlog.filter import filter_by_severity
+from aetherlog.service_filter import filter_by_service
 
 # Sample container logs for demonstration.
 _SAMPLE_LOGS = [
@@ -39,6 +40,11 @@ def build_parser() -> argparse.ArgumentParser:
         required=False,
         help="Severity level to filter (error, warning, info, debug).",
     )
+    query_parser.add_argument(
+        "--service",
+        required=False,
+        help="Name of the service to filter logs for.",
+    )
 
     search_parser = subparsers.add_parser(
         "search",
@@ -48,6 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--container",
         required=False,
         help="Name of the container to filter logs for.",
+    )
+    search_parser.add_argument(
+        "--service",
+        required=False,
+        help="Name of the service to filter logs for.",
     )
     search_parser.add_argument(
         "--keyword",
@@ -70,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
                 logs = filter_by_severity(logs, args.severity)
             if args.container:
                 logs = [line for line in logs if args.container in line]
+            if args.service:
+                logs = filter_by_service(logs, args.service)
             for line in logs:
                 print(line)
         except ValueError as exc:
@@ -80,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
             logs = _SAMPLE_LOGS
             if args.container:
                 logs = [line for line in logs if args.container in line]
+            if args.service:
+                logs = filter_by_service(logs, args.service)
             if args.keyword:
                 logs = [line for line in logs if args.keyword in line]
             for line in logs:
