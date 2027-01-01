@@ -65,7 +65,11 @@ $ aetherlog tail --lines 5
 
 ## Limitations
 
-<!-- Honest and short: what it does NOT do, known gaps. -->
+- No remote API authentication; only local Docker containers are supported.
+- Single-host only; it cannot query logs from multiple hosts or orchestrators.
+- No persistent storage; logs are streamed live and not archived.
+- No support for structured log formats (e.g., JSON); only plain‑text logs are parsed.
+- No filtering by timestamp range; only severity, service, and keyword filters are available.
 
 ## Development
 
