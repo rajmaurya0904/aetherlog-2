@@ -1,4 +1,15 @@
-"""Command-line interface for aetherlog."""
+"""Command-line interface for aetherlog.
+
+Examples:
+    Query error logs for container myapp:
+        $ aetherlog query --container myapp --severity error
+
+    Search logs for keyword timeout:
+        $ aetherlog search --keyword timeout
+
+    Show last 5 log lines:
+        $ aetherlog tail --lines 5
+"""
 
 import argparse
 
