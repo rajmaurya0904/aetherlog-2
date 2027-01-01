@@ -26,7 +26,10 @@ def summarize(logs: list[str], max_lines: int = 100) -> str:
     str
         All lines joined with newlines if the list is short enough; otherwise
         the first ``max_lines`` lines followed by ``"\n... [truncated]"``.
+        If ``logs`` is empty, returns ``"No logs available"``.
     """
+    if not logs:
+        return "No logs available"
     if len(logs) <= max_lines:
         return "\n".join(logs)
     return "\n".join(logs[:max_lines]) + "\n... [truncated]"

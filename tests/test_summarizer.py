@@ -30,7 +30,7 @@ def test_summarize_truncated():
 
 def test_summarize_empty():
     result = summarize([], max_lines=10)
-    assert result == ""
+    assert result == "No logs available"
 
 
 def test_summarize_one_line():
